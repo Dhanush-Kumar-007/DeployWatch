@@ -1,24 +1,33 @@
-import 'dotenv/config';
 import { createApp } from './app';
+import { env } from './config/env';
 
-const port = Number(process.env.PORT ?? 5000);
-
-if (!Number.isInteger(port) || port < 1 || port > 65535) {
-  throw new Error('PORT must be an integer between 1 and 65535');
-}
-
-const server = createApp().listen(port, () => {
-  console.log(`DeployWatch API listening on http://localhost:${port}`);
+const server = createApp().listen(env.PORT, () => {
+  console.log(`DeployWatch API listening on http://localhost:${env.PORT}`);
 });
 
-function closeServer() {
+let isShuttingDown = false;
+
+function shutdown(signal: NodeJS.Signals): void {
+  if (isShuttingDown) {
+    return;
+  }
+  isShuttingDown = true;
+  console.log(`${signal} received; shutting down.`);
+
+  const forceExit = setTimeout(() => {
+    process.exit(1);
+  }, 10_000);
+  forceExit.unref();
+
   server.close((error) => {
+    clearTimeout(forceExit);
     if (error) {
-      console.error('Failed to close the HTTP server cleanly:', error);
-      process.exitCode = 1;
+      console.error('HTTP server shutdown failed.');
+      process.exit(1);
     }
+    process.exit(0);
   });
 }
 
-process.on('SIGINT', closeServer);
-process.on('SIGTERM', closeServer);
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
