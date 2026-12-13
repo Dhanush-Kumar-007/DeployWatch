@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Environment files
+.env
+.env.*.local
+
+# Logs and operating-system files
+*.log
+.DS_Store
+
+# VS Code (keep shared extension recommendations)
+.vscode/*
+!.vscode/extensions.json
+
+# TypeScript build information
+*.tsbuildinfo
