@@ -23,6 +23,22 @@ const environmentSchema = z
         message: 'JWT refresh secret must differ from the access secret',
       });
     }
+    if (value.NODE_ENV === 'production') {
+      if (value.JWT_ACCESS_SECRET.startsWith('replace-with')) {
+        context.addIssue({
+          code: 'custom',
+          path: ['JWT_ACCESS_SECRET'],
+          message: 'JWT access secret must not use placeholder value in production',
+        });
+      }
+      if (value.JWT_REFRESH_SECRET.startsWith('replace-with')) {
+        context.addIssue({
+          code: 'custom',
+          path: ['JWT_REFRESH_SECRET'],
+          message: 'JWT refresh secret must not use placeholder value in production',
+        });
+      }
+    }
   });
 
 const result = environmentSchema.safeParse(process.env);

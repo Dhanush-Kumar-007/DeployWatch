@@ -24,6 +24,8 @@ export interface Deployment {
   startedAt: Date;
   finishedAt?: Date;
   durationSeconds?: number;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export type DeploymentDocument = HydratedDocument<Deployment>;

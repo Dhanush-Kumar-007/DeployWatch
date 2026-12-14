@@ -14,6 +14,7 @@ import { toJsonTransform } from '../../common/utils/toJsonTransform';
 
 export interface IncidentUpdate {
   message: string;
+  previousStatus?: IncidentStatus;
   status?: IncidentStatus;
   authorId: Types.ObjectId;
   createdAt: Date;
@@ -30,6 +31,8 @@ export interface Incident {
   assigneeId?: Types.ObjectId;
   updates: IncidentUpdate[];
   resolvedAt?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export type IncidentDocument = HydratedDocument<Incident>;
@@ -37,6 +40,7 @@ export type IncidentDocument = HydratedDocument<Incident>;
 const incidentUpdateSchema = new Schema<IncidentUpdate>(
   {
     message: { type: String, required: true, minlength: 1, maxlength: 1000 },
+    previousStatus: { type: String, enum: INCIDENT_STATUSES },
     status: { type: String, enum: INCIDENT_STATUSES },
     authorId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     createdAt: { type: Date, default: Date.now },

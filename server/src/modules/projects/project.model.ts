@@ -19,6 +19,8 @@ export interface Project {
   ownerId: Types.ObjectId;
   members: ProjectMember[];
   isArchived: boolean;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export type ProjectDocument = HydratedDocument<Project>;

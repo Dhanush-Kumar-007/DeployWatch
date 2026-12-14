@@ -76,7 +76,24 @@ export async function updateUserRole(input: {
     throw AppError.notFound('User not found');
   }
 
+  const previousRole = user.role;
   user.role = input.role;
   await user.save();
+  const { logActivity } = await import('../activity/activity.service');
+  await logActivity({
+    actorId: input.requesterId,
+    entityType: 'user',
+    entityId: input.id,
+    action: 'user.role_changed',
+    metadata: { from: previousRole, to: input.role },
+  });
+  return toPublicUser(user);
+}
+
+export async function requireActiveUser(userId: string): Promise<PublicUser> {
+  const user = await UserModel.findById(userId);
+  if (!user || !user.isActive) {
+    throw AppError.notFound('User not found');
+  }
   return toPublicUser(user);
 }

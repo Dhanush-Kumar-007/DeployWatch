@@ -20,3 +20,12 @@ coverage/
 
 # TypeScript build information
 *.tsbuildinfo
+
+
+.env
+.env.*
+!.env.example
+
+.continue/
+node_modules/
+dist/

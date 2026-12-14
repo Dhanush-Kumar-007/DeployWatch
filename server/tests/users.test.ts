@@ -3,6 +3,7 @@ import { createApp } from '../src/app';
 import { useTestDb } from './setup/mongo-memory';
 import { createUser } from './setup/factories';
 import { login, authorization } from './setup/testHelpers';
+import { ActivityLogModel } from '../src/modules/activity/activity.model';
 
 useTestDb();
 
@@ -102,5 +103,17 @@ describe('admin users', () => {
       .set(authorization(session.accessToken))
       .send({ role: 'admin' });
     expect(response.status).toBe(403);
+  });
+
+  it('creates an activity log when an admin changes a role', async () => {
+    const admin = await createAdminAndLogin();
+    const target = await createUser({ role: 'developer', email: 'logged-role@example.com' });
+    const response = await request(app)
+      .patch(`/api/v1/users/${target.id}/role`)
+      .set(authorization(admin.accessToken))
+      .send({ role: 'viewer' });
+    expect(response.status).toBe(200);
+    const log = await ActivityLogModel.findOne({ action: 'user.role_changed', entityId: target._id });
+    expect(log?.metadata).toEqual({ from: 'developer', to: 'viewer' });
   });
 });
