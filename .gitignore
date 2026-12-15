@@ -29,3 +29,5 @@ coverage/
 .continue/
 node_modules/
 dist/
+COPILOT_PHASE_4_PROMPT.md
+COPILOT_FINAL_PROMPTS.md
