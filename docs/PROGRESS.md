@@ -10,9 +10,9 @@
 - [x] A7 verify+commit
 
 ## PROMPT B — Complete React frontend, integration, documentation
-- [ ] M1 foundation+auth
-- [ ] M2 projects
-- [ ] M3 deployments
-- [ ] M4 incidents
-- [ ] M5 dashboard+analytics+activity+admin
-- [ ] M6 docs+final verification
+- [x] M1 foundation+auth
+- [x] M2 projects
+- [x] M3 deployments
+- [x] M4 incidents
+- [x] M5 dashboard+analytics+activity+admin
+- [x] M6 docs+final verification
