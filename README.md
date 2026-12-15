@@ -129,3 +129,8 @@ The repository includes [render.yaml](render.yaml) to deploy both the API and bu
 - Non-admin project owners cannot browse the user directory (`GET /api/v1/users` is admin-only), so they add members by user ID.
 - No automated frontend unit/E2E tests.
 - Render free-tier services spin down after ~15 minutes of inactivity (~1 minute cold start).
+
+## Development Notes
+
+- Designed and developed using own engineering knowledge with general reference files.
+- Used the **Code0 VS Code extension** for debugging and analyzing deployment code.
